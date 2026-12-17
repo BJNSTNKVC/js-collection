@@ -2118,6 +2118,10 @@ export abstract class BaseCollection<V = unknown> implements Iterable<V> {
      * Build a predicate from a key, an optional operator, and a value.
      */
     protected condition(key: Key, operator: unknown, value: unknown, length: number): Callback<V, boolean> {
+        if (length === 1) {
+            return (item: V): boolean => this.truthy(this.dataGet(item, key));
+        }
+
         const comparison: Operator = (length === 2 ? '=' : operator) as Operator;
         const compared: unknown = length === 2 ? operator : value;
 
