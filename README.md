@@ -185,11 +185,12 @@ collection.firstOrFail('price', '>', 100);
 
 #### firstWhere()
 
-The `firstWhere` method returns the first item matching the given key-value condition:
+The `firstWhere` method returns the first item matching the given key-value condition. Given only a key, it returns the first item whose value at that key is truthy:
 
 ```ts
 collection.firstWhere('category', 'office');
 collection.firstWhere('price', '>', 100);
+collection.firstWhere('discount');
 ```
 
 #### last()
@@ -244,11 +245,12 @@ collection.filter();
 
 #### where()
 
-The `where` method filters by a key-value pair, or by a key, an operator and a value. The available operators are `=`, `==`, `===`, `!=`, `<>`, `!==`, `<`, `>`, `<=` and `>=`, and an unknown operator throws a `TypeError`:
+The `where` method filters by a key-value pair, or by a key, an operator and a value. The available operators are `=`, `==`, `===`, `!=`, `<>`, `!==`, `<`, `>`, `<=` and `>=`, and an unknown operator throws a `TypeError`. Given only a key, it keeps the items whose value at that key is truthy:
 
 ```ts
 collection.where('category', 'office');
 collection.where('price', '>', 100);
+collection.where('discount');
 ```
 
 Keys are read through dot notation, so nested values are reachable:

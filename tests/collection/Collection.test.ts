@@ -373,6 +373,16 @@ describe('Collection.firstWhere', (): void => {
         expect(collection.firstWhere('price', '>', 150)?.name).toEqual('Desk');
         expect(collection.firstWhere('name', 'Sofa')).toBeUndefined();
     });
+
+    test('returns the first item whose key is truthy when given only a key', (): void => {
+        const users: Collection<{ name: string; age: number | null }> = new Collection([
+            { name: 'Ann', age: null },
+            { name: 'Bob', age: 23 },
+        ]);
+
+        expect(users.firstWhere('age')).toEqual({ name: 'Bob', age: 23 });
+        expect(users.firstWhere('missing')).toBeUndefined();
+    });
 });
 
 describe('Collection.flatten', (): void => {
@@ -1047,6 +1057,17 @@ describe('Collection.where', (): void => {
         expect(collection.where('price', '>', 100).count()).toEqual(1);
         expect(collection.where('price', '<=', 100).count()).toEqual(2);
         expect(collection.where('price', '>=', 200).count()).toEqual(1);
+    });
+
+    test('filters by the truthiness of the key when given only a key', (): void => {
+        const users: Collection<{ name: string; age: number | null }> = new Collection([
+            { name: 'Ann', age: null },
+            { name: 'Bob', age: 23 },
+            { name: 'Cid', age: 0 },
+        ]);
+
+        expect(users.where('age').all()).toEqual({ 1: { name: 'Bob', age: 23 } });
+        expect(users.where('missing').count()).toEqual(0);
     });
 
     test('throws on an unknown operator', (): void => {
